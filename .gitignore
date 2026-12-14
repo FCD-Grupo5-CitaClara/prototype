@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+
+# Compilación y salida de TanStack Start / Vite
+dist/
+.output/
+.vinxi/
+.tanstack/
+*.tsbuildinfo
+
+# Entorno y ficheros locales
+.env
+.env.*
+!.env.example
+*.local
+
+# Sistema
+.DS_Store
+Thumbs.db
