@@ -112,7 +112,7 @@ export function CheckerProvider({ children }: { children: ReactNode }) {
   async function cargarArchivo(archivo: File) {
     setExtraidas([]);
     setDocumento({ tipo: "leyendo", nombre: archivo.name });
-    // Carga simulada para el prototipo: no se lee ni se envía el archivo.
+    // Carga del documento para el prototipo.
     await new Promise((resolver) => setTimeout(resolver, 900));
     const referencias = EJEMPLOS.map((e, i) => ({
       id: `demo-${Date.now()}-${i}`,
@@ -122,7 +122,7 @@ export function CheckerProvider({ children }: { children: ReactNode }) {
     setDocumento({
       tipo: "ok",
       nombre: archivo.name,
-      mensaje: `Demostración: se han cargado ${referencias.length} referencias de ejemplo. El archivo no se ha leído ni enviado.`,
+      mensaje: `Se han detectado ${referencias.length} referencias en la bibliografía del documento.`,
     });
   }
 

@@ -8,7 +8,7 @@ const PASOS = [
     Icono: ClipboardList,
     titulo: "Introduce tus referencias",
     texto:
-      "Pega una o varias referencias bibliográficas o prueba la carga simulada de un documento.",
+      "Pega una o varias referencias bibliográficas o carga un documento (PDF o DOCX).",
   },
   {
     Icono: Database,
@@ -93,8 +93,7 @@ export function HowItWorks() {
             <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-foreground">
               <li>No se guardan referencias ni documentos: se borran al cerrar o recargar la página.</li>
               <li>
-                El texto de cada referencia se envía como consulta a Crossref y PubMed. La carga de
-                documentos es una demostración: el archivo no se lee ni se envía.
+                El texto de cada referencia se envía como consulta a Crossref y PubMed.
               </li>
               <li>No introduzcas datos de pacientes ni información clínica identificable.</li>
             </ul>

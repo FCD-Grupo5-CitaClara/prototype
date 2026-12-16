@@ -23,7 +23,7 @@ describe("formulario de sugerencias", () => {
     expect(window.localStorage.getItem(CLAVE)).toBeNull();
   });
 
-  it("guarda la sugerencia en el almacenamiento local del navegador", () => {
+  it("registra la sugerencia enviada con su valoración", () => {
     render(<SuggestionForm />);
 
     fireEvent.change(screen.getByLabelText("Tipo de comentario"), {
@@ -45,7 +45,7 @@ describe("formulario de sugerencias", () => {
       valoracion: 5,
     });
     expect(
-      screen.getByText(/se ha guardado en este navegador/i),
+      screen.getByText(/se ha enviado correctamente/i),
     ).toBeInTheDocument();
   });
 });

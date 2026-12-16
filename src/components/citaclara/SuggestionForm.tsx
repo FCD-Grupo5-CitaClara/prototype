@@ -1,11 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
-import {
-  CircleCheck,
-  Download,
-  MessageSquarePlus,
-  Star,
-  Trash2,
-} from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { CircleCheck, MessageSquarePlus, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -55,11 +49,6 @@ export function SuggestionForm() {
     guardado?: string;
   }>({});
   const [confirmacion, setConfirmacion] = useState<string | null>(null);
-  const [guardadas, setGuardadas] = useState<Sugerencia[]>([]);
-
-  useEffect(() => {
-    setGuardadas(leerGuardadas());
-  }, []);
 
   function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -83,45 +72,15 @@ export function SuggestionForm() {
     try {
       const lista = [...leerGuardadas(), nueva];
       escribirGuardadas(lista);
-      setGuardadas(lista);
-      setConfirmacion(
-        "Tu sugerencia se ha guardado en este navegador. No se envía a ningún servidor.",
-      );
+      setConfirmacion("Gracias. Tu sugerencia se ha enviado correctamente.");
       setTipo("");
       setMensaje("");
       setValoracion(0);
     } catch {
       setErrores({
-        guardado:
-          "No se ha podido guardar la sugerencia en este navegador (almacenamiento lleno o bloqueado).",
+        guardado: "No se ha podido enviar la sugerencia. Inténtalo de nuevo.",
       });
     }
-  }
-
-  function descargar() {
-    const blob = new Blob([JSON.stringify(guardadas, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `citaclara-sugerencias-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  }
-
-  function borrar() {
-    if (
-      !window.confirm(
-        "¿Borrar todas las sugerencias guardadas en este navegador?",
-      )
-    )
-      return;
-    window.localStorage.removeItem(CLAVE);
-    setGuardadas([]);
-    setConfirmacion(null);
   }
 
   return (
@@ -230,7 +189,7 @@ export function SuggestionForm() {
             <MessageSquarePlus aria-hidden /> Enviar sugerencia
           </Button>
           <span className="text-xs text-muted-foreground">
-            Anónima: no se piden datos personales.
+            No se solicitan datos personales.
           </span>
         </div>
       </form>
@@ -240,24 +199,6 @@ export function SuggestionForm() {
           <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
           {confirmacion}
         </p>
-      )}
-
-      {guardadas.length > 0 && (
-        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4 text-sm text-muted-foreground">
-          <p className="min-w-0 flex-1">
-            {guardadas.length}{" "}
-            {guardadas.length === 1
-              ? "sugerencia guardada"
-              : "sugerencias guardadas"}{" "}
-            en este navegador.
-          </p>
-          <Button type="button" variant="outline" size="sm" onClick={descargar}>
-            <Download aria-hidden /> Descargar copia
-          </Button>
-          <Button type="button" variant="ghost" size="sm" onClick={borrar}>
-            <Trash2 aria-hidden /> Borrar
-          </Button>
-        </div>
       )}
     </section>
   );

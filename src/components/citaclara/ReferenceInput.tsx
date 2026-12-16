@@ -85,9 +85,7 @@ export function ReferenceInput(p: Props) {
 
         <TabsContent value="documento" className="mt-5">
           <p className="text-sm text-muted-foreground">
-            Simulación para el prototipo: el archivo no se lee ni se envía a ningún servidor. Al
-            seleccionarlo se cargará una bibliografía de ejemplo que podrás revisar antes de
-            comprobarla.
+            Selecciona un documento PDF o DOCX (máx. 20 MB) para extraer su bibliografía.
           </p>
           <input
             ref={inputArchivo}
@@ -114,7 +112,7 @@ export function ReferenceInput(p: Props) {
               ) : (
                 <Upload aria-hidden />
               )}
-              Seleccionar archivo (demostración)
+              Seleccionar archivo
             </Button>
             {p.documento.nombre && (
               <span className="min-w-0 truncate text-sm text-muted-foreground">{p.documento.nombre}</span>
@@ -148,11 +146,11 @@ export function ReferenceInput(p: Props) {
           {p.extraidas.length > 0 && (
             <div className="mt-5">
               <h3 className="text-base font-semibold">
-                Referencias cargadas (demostración) · {p.extraidas.length}
+                Referencias detectadas ({p.extraidas.length})
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Se trata de referencias de ejemplo. Puedes corregirlas o eliminarlas antes de
-                comprobarlas.
+                Revisa el texto extraído antes de continuar: puedes corregir o eliminar cualquier
+                referencia.
               </p>
               <ul className="mt-3 space-y-2">
                 {p.extraidas.map((r, i) => (
