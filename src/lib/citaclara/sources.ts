@@ -70,6 +70,14 @@ interface CrObra {
   DOI?: string;
 }
 
+function urlDoi(doi: string): string {
+  // Conserva las barras del DOI y codifica el resto de caracteres especiales.
+  return `https://doi.org/${doi
+    .split("/")
+    .map((parte) => encodeURIComponent(parte))
+    .join("/")}`;
+}
+
 function mapCrossref(m: CrObra): RegistroFuente {
   const anios = new Set<string>();
   for (const f of [m.issued, m["published-print"], m["published-online"], m.published]) {
@@ -97,8 +105,9 @@ function mapCrossref(m: CrObra): RegistroFuente {
     numero: m.issue,
     paginas: m.page ?? m["article-number"],
     doi,
-    url: doi ? `https://doi.org/${doi}` : "https://search.crossref.org/",
-    etiquetaUrl: "Abrir el registro mediante su DOI",
+    ...(doi
+      ? { url: urlDoi(doi), etiquetaUrl: "Abrir el registro mediante su DOI" }
+      : {}),
   };
 }
 
@@ -230,8 +239,12 @@ function mapPubmed(r: PmResumen): RegistroFuente {
     paginas: r.pages || undefined,
     doi,
     pmid,
-    url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`,
-    etiquetaUrl: "Abrir el registro en PubMed",
+    ...(pmid
+      ? {
+          url: `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pmid)}/`,
+          etiquetaUrl: "Abrir el registro en PubMed",
+        }
+      : {}),
   };
 }
 

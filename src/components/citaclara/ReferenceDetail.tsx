@@ -258,16 +258,22 @@ export function ReferenceDetail({ resultado: r, enCurso, onRepetir }: Props) {
                           <span className="text-muted-foreground"> (título traducido por PubMed; no se compara)</span>
                         )}
                       </p>
-                      <a
-                        href={c.registro.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1.5 font-medium text-teal-strong underline underline-offset-4 hover:text-primary"
-                      >
-                        {c.registro.etiquetaUrl}
-                        <ExternalLink className="size-3.5" aria-hidden />
-                        <span className="sr-only">(se abre en una pestaña nueva)</span>
-                      </a>
+                      {c.registro.url ? (
+                        <a
+                          href={c.registro.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1.5 font-medium text-teal-strong underline underline-offset-4 hover:text-primary"
+                        >
+                          {c.registro.etiquetaUrl ?? "Abrir el registro"}
+                          <ExternalLink className="size-3.5" aria-hidden />
+                          <span className="sr-only">(se abre en una pestaña nueva)</span>
+                        </a>
+                      ) : (
+                        <p className="mt-2 text-xs text-muted-foreground">
+                          No hay un enlace disponible para este registro.
+                        </p>
+                      )}
                     </>
                   )}
                 </div>

@@ -17,7 +17,7 @@ export function LogoImagen({ className }: { className?: string }) {
 export function Logo() {
   return (
     <span className="flex min-w-0 items-center gap-2.5">
-      <LogoImagen className="h-10 w-auto sm:h-11" />
+      <LogoImagen className="h-11 w-auto sm:h-12" />
       <span className="flex min-w-0 flex-col leading-tight">
         <span className="font-serif text-xl font-semibold tracking-tight text-primary">
           Cita<span className="text-teal-strong">Clara</span>

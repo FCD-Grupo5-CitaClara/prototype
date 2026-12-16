@@ -38,8 +38,9 @@ export interface RegistroFuente {
   paginas?: string | undefined;
   doi?: string | undefined;
   pmid?: string | undefined;
-  url: string;
-  etiquetaUrl: string;
+  /** Enlace directo al registro. Ausente si la fuente no proporciona un identificador resoluble. */
+  url?: string | undefined;
+  etiquetaUrl?: string | undefined;
 }
 
 export interface ConsultaFuente {

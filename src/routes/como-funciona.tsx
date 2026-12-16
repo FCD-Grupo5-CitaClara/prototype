@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { HowItWorks } from "@/components/citaclara/HowItWorks";
+import { SuggestionForm } from "@/components/citaclara/SuggestionForm";
 
 const TITULO = "Cómo funciona · CitaClara";
 const DESCRIPCION =
-  "Cuatro pasos para comprobar una bibliografía con CitaClara: introduce las referencias, consulta Crossref y PubMed, compara los metadatos y revisa los resultados.";
+  "CitaClara en cuatro pasos: introduce tus referencias, consulta Crossref y PubMed, revisa los resultados y consulta los detalles.";
 
 export const Route = createFileRoute("/como-funciona")({
   head: () => ({
@@ -12,22 +15,33 @@ export const Route = createFileRoute("/como-funciona")({
       { name: "description", content: DESCRIPCION },
       { property: "og:title", content: TITULO },
       { property: "og:description", content: DESCRIPCION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: PaginaComoFunciona,
+  component: ComoFunciona,
 });
 
-function PaginaComoFunciona() {
+function ComoFunciona() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-semibold sm:text-3xl">Cómo funciona</h1>
-      <p className="mt-2 max-w-3xl text-sm text-muted-foreground sm:text-base">
-        Un proceso en cuatro pasos pensado como apoyo a la revisión
-        bibliográfica, no como sustituto del criterio profesional.
-      </p>
-      <div className="mt-8">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold sm:text-3xl">Cómo funciona</h1>
+          <p className="mt-2 text-muted-foreground">Cuatro pasos, de la referencia a la revisión.</p>
+        </div>
+        <Button asChild>
+          <Link to="/comprobador">
+            Comenzar comprobación <ArrowRight aria-hidden />
+          </Link>
+        </Button>
+      </div>
+      <div className="mt-6">
         <HowItWorks />
       </div>
-    </section>
+      <div className="mt-8">
+        <SuggestionForm />
+      </div>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-# Remix of CitaClara Bibliográfica
+# Remix of CitaClara Bibliográfica (84)
 
 Quiero crear desde cero una aplicación web funcional, moderna y profesional llamada **CitaClara**, diseñada como herramienta de apoyo para bibliotecas hospitalarias y profesionales encargados de revisar bibliografías de artículos científicos, informes y documentos de investigación.
 
@@ -15,7 +15,6 @@ Toda la aplicación debe estar en español.
 **Frase principal:** «La confianza en la investigación empieza por verificar las fuentes».
 
 **Público objetivo:**
-
 - Personal de bibliotecas hospitalarias.
 - Profesionales de documentación científica.
 - Personal investigador.
@@ -38,7 +37,6 @@ IMPORTANTE: La aplicación debe distinguir siempre entre comprobar que una refer
 Quiero una estética profesional, elegante, limpia y relacionada con la investigación científica y el entorno sanitario.
 
 Debe transmitir:
-
 - Confianza.
 - Rigor.
 - Claridad.
@@ -47,7 +45,6 @@ Debe transmitir:
 - Facilidad de uso.
 
 **Paleta de colores:**
-
 - Azul petróleo: #123047. Color principal.
 - Turquesa: #20A69A. Para acciones positivas y elementos destacados.
 - Blanco roto: #F7FAF9. Fondo general.
@@ -60,7 +57,6 @@ Evitar colores excesivamente llamativos, degradados exagerados, sombras fuertes 
 **Logotipo:**
 
 Crear un logotipo sencillo y reconocible que combine visualmente:
-
 - Un documento o una hoja.
 - Una marca de verificación.
 - Algún detalle sutil relacionado con la salud o la investigación científica.
@@ -71,7 +67,6 @@ El nombre CitaClara debe aparecer claramente junto al logotipo.
 Utilizar una tipografía moderna, legible y profesional.
 
 **Diseño general:**
-
 - Interfaz limpia y ordenada.
 - Buena separación entre secciones.
 - Tarjetas con bordes suaves.
@@ -89,14 +84,12 @@ La aplicación debe tener una única pantalla principal de trabajo, organizada e
 ## A. CABECERA
 
 Incluir:
-
 - Logotipo de CitaClara.
 - Nombre de la herramienta.
 - Subtítulo descriptivo.
 - Una breve explicación del objetivo de la aplicación.
 
 Incorporar un menú sencillo con estas opciones:
-
 - Inicio.
 - Comprobar referencias.
 - Cómo funciona.
@@ -130,7 +123,6 @@ Debe permitir:
 Un cuadro de texto amplio donde el usuario pueda pegar una o varias referencias bibliográficas.
 
 Debe admitir referencias en formatos habituales, por ejemplo:
-
 - Vancouver.
 - APA.
 - Referencias con DOI.
@@ -146,7 +138,6 @@ Incluir un botón para seleccionar un archivo.
 Permitir seleccionar documentos PDF y DOCX, siempre que sea técnicamente viable.
 
 Si se implementa esta funcionalidad:
-
 - Extraer el texto del documento.
 - Intentar identificar la sección de bibliografía.
 - Extraer las referencias detectadas.
@@ -158,7 +149,6 @@ Si no se consigue extraer correctamente la bibliografía, mostrar un mensaje exp
 No simular que se ha leído un documento si realmente no se ha podido procesar.
 
 **Botones principales:**
-
 - «Comprobar referencias».
 - «Cargar ejemplo».
 - «Limpiar».
@@ -172,21 +162,18 @@ La herramienta debe utilizar, siempre que sea técnicamente posible, fuentes aca
 Incorporar estas dos fuentes principales:
 
 **Crossref**
-
 - Buscar referencias por DOI cuando esté disponible.
 - Buscar por título cuando no exista DOI.
 - Recuperar los metadatos bibliográficos disponibles.
 - Consultar el registro original para contrastar la información.
 
 **PubMed**
-
 - Buscar referencias por PMID cuando esté disponible.
 - Buscar por título y otros datos bibliográficos.
 - Recuperar los metadatos disponibles de la publicación.
 - Mostrar el enlace al registro encontrado.
 
 Utilizar las API públicas correspondientes:
-
 - Crossref REST API.
 - NCBI E-utilities para PubMed.
 
@@ -228,7 +215,6 @@ La comparación debe permitir identificar:
 - Campos que no están disponibles en la fuente consultada.
 
 Cuando exista una discrepancia, mostrar claramente:
-
 1. El dato introducido por el usuario.
 2. El dato recuperado de la fuente.
 3. Una explicación breve de la diferencia.
@@ -300,7 +286,7 @@ Los contadores deben actualizarse automáticamente según los resultados reales 
 Debajo, mostrar una tabla con las siguientes columnas:
 
 | Referencia | Título | Estado | Fuente consultada | Acción |
-| ---------- | ------ | ------ | ----------------- | ------ |
+|---|---|---|---|---|
 
 La tabla debe ser clara, ordenada y fácil de leer.
 
@@ -320,7 +306,6 @@ Incluir filtros para consultar los resultados según su estado:
 Los filtros deben ser realmente funcionales.
 
 Al seleccionar uno:
-
 - Mostrar únicamente las referencias correspondientes.
 - Actualizar la tabla.
 - Mantener los contadores generales correctos.
@@ -349,7 +334,6 @@ Identificar los campos coincidentes y discrepantes.
 **D. Fuentes consultadas**
 
 Indicar claramente:
-
 - Nombre de la fuente.
 - Resultado de la búsqueda.
 - Datos recuperados.
@@ -513,12 +497,13 @@ Requisitos: Node.js 22+ (o Bun) y acceso a las API públicas de Crossref y NCBI.
 ```sh
 git clone git@github.com:FCD-Grupo5-CitaClara/prototype.git
 cd prototype
-bun install        # o: npm install
-bun run dev        # servidor de desarrollo de Vite
-bun run test       # pruebas unitarias con Vitest
-bun run build      # compilación y prerenderizado estático
+npm install        # o: bun install
+npm run dev        # servidor de desarrollo de Vite
+npm run test       # pruebas unitarias con Vitest
+npm run build      # compilación y prerenderizado estático
 ```
 
 ## Despliegue
 
 El sitio se publica en GitHub Pages mediante GitHub Actions (`.github/workflows/deploy.yml`) en cada push a `main`. La compilación es estática: todas las rutas se prerenderizan y se suben como artefacto de Pages. El prefijo de ruta del repositorio se toma de `BASE_PATH`.
+

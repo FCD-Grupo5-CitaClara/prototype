@@ -1,16 +1,13 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CircleAlert, CircleCheck, Info } from "lucide-react";
+import { LIMITE_REFERENCIAS, useComprobador } from "@/components/citaclara/CheckerProvider";
 import { ReferenceInput } from "@/components/citaclara/ReferenceInput";
 import { ResultsPanel } from "@/components/citaclara/ResultsPanel";
-import {
-  useComprobador,
-  LIMITE_REFERENCIAS,
-} from "@/components/citaclara/CheckerProvider";
 
 const TITULO = "Comprobador de referencias · CitaClara";
 const DESCRIPCION =
-  "Pega tus referencias o carga un documento PDF o DOCX y contrasta sus datos con Crossref y PubMed.";
+  "Copia y pega una o varias referencias bibliográficas para comprobar sus datos en Crossref y PubMed.";
 
 export const Route = createFileRoute("/comprobador")({
   head: () => ({
@@ -19,25 +16,41 @@ export const Route = createFileRoute("/comprobador")({
       { name: "description", content: DESCRIPCION },
       { property: "og:title", content: TITULO },
       { property: "og:description", content: DESCRIPCION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: PaginaComprobador,
+  component: Comprobador,
 });
 
-function PaginaComprobador() {
+const ESTILO_AVISO = {
+  ok: { clase: "border-teal/40 bg-teal-soft text-teal-strong", Icono: CircleCheck },
+  error: { clase: "border-coral/50 bg-coral-soft text-coral-strong", Icono: CircleAlert },
+  info: { clase: "border-border bg-secondary text-foreground", Icono: Info },
+};
+
+function Comprobador() {
   const c = useComprobador();
   const zonaResultados = useRef<HTMLDivElement>(null);
+  const avisoPrevio = useRef(c.aviso);
+
+  // Al terminar una comprobación, lleva la vista a los resultados.
+  useEffect(() => {
+    if (c.aviso && c.aviso !== avisoPrevio.current) {
+      zonaResultados.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    avisoPrevio.current = c.aviso;
+  }, [c.aviso]);
+
+  const estilo = c.aviso ? ESTILO_AVISO[c.aviso.tipo] : null;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-semibold sm:text-3xl">
-        Comprobador de referencias
-      </h1>
-      <p className="mt-2 max-w-3xl text-sm text-muted-foreground sm:text-base">
-        Pega tus referencias o carga un documento. Contrastamos los datos con
-        Crossref y PubMed y comparamos lo recuperado con lo introducido.
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <h1 className="text-2xl font-semibold sm:text-3xl">Comprueba tus referencias</h1>
+      <p className="mt-2 text-muted-foreground">
+        Copia y pega una o varias referencias bibliográficas para comprobar sus datos en Crossref y
+        PubMed.
       </p>
-
       <div className="mt-5">
         <ReferenceInput
           texto={c.texto}
@@ -53,49 +66,27 @@ function PaginaComprobador() {
           limite={LIMITE_REFERENCIAS}
           enCurso={c.enCurso}
           progreso={c.progreso}
-          onComprobar={() => {
-            c.comprobar();
-            requestAnimationFrame(() =>
-              zonaResultados.current?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              }),
-            );
-          }}
+          onComprobar={c.comprobar}
           onEjemplo={c.cargarEjemplo}
           onLimpiar={c.limpiarTodo}
           onCancelar={c.cancelar}
         />
       </div>
 
-      <div ref={zonaResultados} className="scroll-mt-28 pt-8">
-        <h2 className="text-xl font-semibold sm:text-2xl">Resultados</h2>
-
-        <div aria-live="polite" className="mt-3">
-          {c.aviso && (
-            <p
-              className={
-                c.aviso.tipo === "ok"
-                  ? "flex items-start gap-2.5 rounded-lg border border-teal/40 bg-teal-soft p-3 text-sm text-teal-strong"
-                  : c.aviso.tipo === "error"
-                    ? "flex items-start gap-2.5 rounded-lg border border-coral/50 bg-coral-soft p-3 text-sm text-coral-strong"
-                    : "flex items-start gap-2.5 rounded-lg border border-border bg-secondary p-3 text-sm text-foreground"
-              }
-            >
-              {c.aviso.tipo === "ok" ? (
-                <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
-              ) : c.aviso.tipo === "error" ? (
-                <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-              ) : (
-                <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-              )}
+      <div ref={zonaResultados} className="scroll-mt-32">
+        <div aria-live="polite">
+          {c.aviso && estilo && (
+            <p className={`mt-8 flex items-start gap-2.5 rounded-lg border p-3.5 text-sm ${estilo.clase}`}>
+              <estilo.Icono className="mt-0.5 size-4 shrink-0" aria-hidden />
               {c.aviso.texto}
             </p>
           )}
         </div>
-
-        <div className="mt-4">
-          {c.resultados.length > 0 ? (
+        {c.resultados.length > 0 && (
+          <section className="mt-6" aria-labelledby="titulo-resultados">
+            <h2 id="titulo-resultados" className="mb-4 text-xl font-semibold sm:text-2xl">
+              Resultados de la comprobación
+            </h2>
             <ResultsPanel
               resultados={c.resultados}
               enCurso={c.enCurso}
@@ -103,15 +94,9 @@ function PaginaComprobador() {
               onRepetirUna={c.repetirUna}
               onLimpiar={c.limpiarResultados}
             />
-          ) : (
-            <p className="rounded-2xl border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
-              {c.enCurso
-                ? "Consultando las fuentes académicas…"
-                : "Todavía no hay resultados. Introduce referencias y pulsa «Comprobar referencias», o prueba con «Cargar ejemplo»."}
-            </p>
-          )}
-        </div>
+          </section>
+        )}
       </div>
-    </section>
+    </div>
   );
 }

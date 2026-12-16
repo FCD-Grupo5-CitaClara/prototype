@@ -36,7 +36,7 @@ export function resumenTexto(r: ResultadoReferencia): string {
     "Fuentes consultadas:",
     ...r.consultas.map(
       (c) =>
-        `- ${NOMBRE_FUENTE[c.fuente]}: ${c.mensaje}${c.registro ? ` ${c.registro.url}` : ""}`,
+        `- ${NOMBRE_FUENTE[c.fuente]}: ${c.mensaje}${c.registro?.url ? ` ${c.registro.url}` : ""}`,
     ),
   ];
   const dis = r.comparacion.filter((c) => c.resultado === "discrepa");

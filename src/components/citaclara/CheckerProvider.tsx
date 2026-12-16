@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { comprobarReferencia } from "@/lib/citaclara/comprobar";
-import { esEjemplo, TEXTO_EJEMPLO } from "@/lib/citaclara/ejemplos";
+import { esEjemplo, EJEMPLOS, TEXTO_EJEMPLO } from "@/lib/citaclara/ejemplos";
 import { separarReferencias } from "@/lib/citaclara/parse";
 import type { Estado, ResultadoReferencia } from "@/lib/citaclara/types";
 import type { EstadoDocumento } from "./ReferenceInput";
@@ -112,26 +112,18 @@ export function CheckerProvider({ children }: { children: ReactNode }) {
   async function cargarArchivo(archivo: File) {
     setExtraidas([]);
     setDocumento({ tipo: "leyendo", nombre: archivo.name });
-    try {
-      const { extraerReferenciasDeDocumento } = await import("@/lib/citaclara/documento");
-      const res = await extraerReferenciasDeDocumento(archivo);
-      if (res.ok) {
-        setExtraidas(res.referencias.map((t, i) => ({ id: `${Date.now()}-${i}`, texto: t })));
-        setDocumento({
-          tipo: "ok",
-          nombre: archivo.name,
-          mensaje: `Se han detectado ${res.referencias.length} ${res.referencias.length === 1 ? "referencia" : "referencias"} en la bibliografía del documento.`,
-        });
-      } else {
-        setDocumento({ tipo: "error", nombre: archivo.name, mensaje: res.motivo });
-      }
-    } catch {
-      setDocumento({
-        tipo: "error",
-        nombre: archivo.name,
-        mensaje: "No se ha podido procesar el documento en este navegador.",
-      });
-    }
+    // Carga simulada para el prototipo: no se lee ni se envía el archivo.
+    await new Promise((resolver) => setTimeout(resolver, 900));
+    const referencias = EJEMPLOS.map((e, i) => ({
+      id: `demo-${Date.now()}-${i}`,
+      texto: e.texto,
+    }));
+    setExtraidas(referencias);
+    setDocumento({
+      tipo: "ok",
+      nombre: archivo.name,
+      mensaje: `Demostración: se han cargado ${referencias.length} referencias de ejemplo. El archivo no se ha leído ni enviado.`,
+    });
   }
 
   const valor: Comprobador = {
